@@ -1,0 +1,21 @@
+{
+  "name": "Vendure Codespace",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "forwardPorts": [3000, 3002],
+  "portsAttributes": {
+    "3000": { "label": "Vendure API", "onAutoForward": "openBrowser" },
+    "3002": { "label": "Admin UI", "onAutoForward": "openBrowser" }
+  },
+  "remoteEnv": {
+    "NODE_ENV": "development"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
+}

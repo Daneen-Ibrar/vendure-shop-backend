@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: ../Dockerfile   # <— points to your real Dockerfile
+    volumes:
+      - ..:/workspaces/${LOCAL_WORKSPACE_FOLDER_BASENAME}:cached
+    command: sleep infinity
+    env_file:
+      - ../.env   # optional: mount your existing .env
+    depends_on:
+      - postgres_db
+
+  # lightweight db for dev, but you can comment this out if you prefer your own
+  postgres_db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vendure
+      POSTGRES_USER: vendure
+      POSTGRES_PASSWORD: vendure
+    volumes:
+      - vendure_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vendure -d vendure"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  vendure_pg:
